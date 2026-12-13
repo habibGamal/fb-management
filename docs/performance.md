@@ -70,8 +70,10 @@ followers (4 on FB) and had the most link/post clicks (7).
    ~85 for images (3x). On IG reels reach ~100 vs ~5 for images (20x). With 7 to
    15 followers, almost all reach is from non-followers via Reels distribution.
    Stop single-image posts, or turn them into carousels/reels.
-2. **The hook is the bottleneck.** Retention falls off a cliff at second 3 to 4
-   on every reel (e.g. Oct 20: 97% at 1 s, 48% at 3 s, 29% at 8 s). Average watch
+2. **The hook is the bottleneck.** Retention falls off a cliff in the first
+   seconds on every reel (e.g. Oct 20: 97%, 48%, 29% at retention points 1, 3 and 8;
+   note FB's graph has 41 points over the whole video, so on this 86 s reel those are
+   about 2, 6 and 17 s, see `scripts/insights.py`). Average watch
    is 1.5 to 5 s on 40 to 86 s videos. First 2 seconds must show the pain point
    on screen with text, no intro or logo.
 3. **Shorter is safer.** Viewers who passed the hook on the 40 s May 15 reel

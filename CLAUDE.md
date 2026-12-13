@@ -6,3 +6,4 @@
 - Validate with `python scripts/publish.py --dry-run` before committing.
 - Publishing: `python scripts/publish.py` with `FB_PAGE_TOKEN` and `FB_PAGE_ID` in the environment or `.env`. Never print, log or commit the token. Commit and push the post files it updates.
 - Instagram posts need JPEG images that are already pushed to GitHub.
+- Daily content work (ideas, production, publishing, analytics) follows `playbook/daily-run.md`; start there. Work directly on `master` (no branches or PRs).

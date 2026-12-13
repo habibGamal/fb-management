@@ -1,0 +1,9 @@
+{
+  "name": "turbo-carousel-kit",
+  "private": true,
+  "type": "module",
+  "description": "Renders Turbo POS Instagram/Facebook carousels from a JSON spec to 1080x1350 JPEGs.",
+  "dependencies": {
+    "@fontsource/alexandria": "^5.0.0"
+  }
+}

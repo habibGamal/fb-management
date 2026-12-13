@@ -7,10 +7,18 @@ publish them through Meta's free Graph API.
 ```
 posts/          one .md file per post (see docs/post-format.md)
   _template.md  copy this to start a post
-media/          images used by posts
-scripts/        publish.py and its requirements
-docs/           post format and other notes
+media/          images and videos used by posts
+scripts/        publish.py (publish), insights.py (analytics), ideas.py (idea generator)
+analytics/      performance snapshots written by insights.py
+playbook/       the daily content system for Turbo POS: start at playbook/README.md
+docs/           post format, brand profile, performance baseline
 ```
+
+## Daily content
+
+A Claude session runs [`playbook/daily-run.md`](playbook/daily-run.md) once a day:
+publish what's due, measure, engage, gather ideas, produce the next piece
+(explainer reel, motion reel or carousel), and report to Habib.
 
 ## Publishing
 

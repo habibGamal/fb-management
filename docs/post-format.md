@@ -33,6 +33,8 @@ breaks are kept, Markdown is not rendered (no **bold**, no [links](...)).
 | `publish_at` | no | ISO date/time, e.g. `2026-12-15T18:00:00+02:00`. Without an offset it is read in `DEFAULT_TIMEZONE` (Africa/Cairo). Without the field the post is published on the next run. The post goes out on the first run **after** this time, so it is not exact to the minute. |
 | `link` | no | URL. Text-only Facebook posts get a link preview. With images, the link is added to the end of the text instead. Ignored by Instagram. |
 | `images` | no | List of repo paths (`media/...`) or `https://` URLs. 1 image = photo post; 2 to 10 = album on Facebook, carousel on Instagram. |
+| `video` | no | Repo path (`media/...mp4`) or `https://` URL of an MP4 (H.264/AAC, 9:16 for Reels, under 95 MB). Facebook gets a Page video post, Instagram a Reel (also shown in the feed). Not together with `images`. |
+| `cover` | no | JPEG used as the Instagram Reel cover (e.g. the hook frame). Ignored without `video`. |
 | `facebook_text`, `instagram_text` | no | Replace the body text for that platform only. |
 
 Fields the script writes back after a run (don't write them by hand):
@@ -52,13 +54,14 @@ re-running is safe. To retry a `failed` post, fix the problem and set
 ## Platform rules
 
 - **Facebook**: needs text, a link, or images. PNG, JPG, GIF and WebP work.
-- **Instagram**: needs 1 to 10 **JPEG** images (no text-only posts), caption up to
-  2,200 characters and 30 hashtags. Instagram fetches images by URL, so a repo
-  image must be **committed and pushed** (the repo must be public) before the
-  publishing run; the script checks the URL first. Videos/Reels are not
-  supported yet.
+- **Instagram**: needs 1 to 10 **JPEG** images or one `video` (no text-only
+  posts), caption up to 2,200 characters and 30 hashtags. Instagram fetches media
+  by URL, so a repo image or video must be **committed and pushed** (the repo must
+  be public) before the publishing run; the script checks the URL first.
+- **Video** (both platforms): Facebook also fetches the video by URL, so push it
+  first too. Instagram processing can take a few minutes; the script waits up to 15.
 
 ## Media
 
-Put images in `media/YYYY-MM/` and reference them as `media/2026-12/name.jpg`.
+Put images and videos in `media/YYYY-MM/` and reference them as `media/2026-12/name.jpg`.
 Keep them under 8 MB; use 1080×1350 (4:5) or 1080×1080 for posts that also go to Instagram.

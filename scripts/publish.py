@@ -14,8 +14,8 @@ the repo root:
     IG_USER_ID      Instagram business account id (optional; looked up from
                     the Page when missing)
     GRAPH_API_VERSION  default v26.0
-    MEDIA_BASE_URL  public base URL for repo files, used by Instagram, which
-                    only accepts image URLs (default: raw.githubusercontent.com
+    MEDIA_BASE_URL  public base URL for repo files, used by Instagram (images
+                    and reels) and Facebook videos, which are fetched by URL (default: raw.githubusercontent.com
                     for the current commit of origin)
     DEFAULT_TIMEZONE  zone for publish_at values without an offset
                       (default Africa/Cairo)
@@ -163,6 +163,16 @@ class Post:
         return [str(i) for i in imgs]
 
     @property
+    def video(self) -> str | None:
+        v = self.meta.get("video")
+        return str(v) if v else None
+
+    @property
+    def cover(self) -> str | None:
+        c = self.meta.get("cover")
+        return str(c) if c else None
+
+    @property
     def link(self) -> str | None:
         return self.meta.get("link") or None
 
@@ -203,12 +213,26 @@ class Post:
             self.publish_at(default_tz)
         except PublishError as exc:
             errors.append(str(exc))
-        for img in self.images:
+        for img in self.images + [x for x in (self.video, self.cover) if x]:
             if not img.startswith(("http://", "https://")) and not (ROOT / img).is_file():
-                errors.append(f"image not found: {img}")
-        if "facebook" in self.platforms and not (self.text_for("facebook") or self.images or self.link):
-            errors.append("facebook post needs text, a link or images")
-        if "instagram" in self.platforms:
+                errors.append(f"file not found: {img}")
+        if self.video:
+            if self.images:
+                errors.append("a post has either video or images, not both")
+            if not self.video.lower().split("?")[0].endswith((".mp4", ".mov")):
+                errors.append(f"video must be .mp4 (or .mov): {self.video}")
+            local = local_file(self.video)
+            if local and local.is_file() and local.stat().st_size > 95 * 1024 * 1024:
+                errors.append("video is over 95 MB (GitHub refuses files over 100 MB)")
+            if self.cover and not self.cover.lower().endswith((".jpg", ".jpeg")):
+                errors.append(f"cover must be a JPEG: {self.cover}")
+        if "facebook" in self.platforms and not (self.text_for("facebook") or self.images
+                                                 or self.link or self.video):
+            errors.append("facebook post needs text, a link, images or a video")
+        if "instagram" in self.platforms and self.video:
+            if len(self.text_for("instagram")) > 2200:
+                errors.append("instagram caption is longer than 2200 characters")
+        elif "instagram" in self.platforms:
             if not self.images:
                 errors.append("instagram needs at least one image")
             elif len(self.images) > 10:
@@ -257,6 +281,17 @@ def fb_upload_photo(g: Graph, page_id: str, img: str, published: bool,
 def publish_facebook(g: Graph, page_id: str, post: Post) -> str:
     text = post.text_for("facebook")
     images = post.images
+    if post.video:
+        # Page video post: Facebook fetches the file from its public URL.
+        # (The Reels upload API needs rupload.facebook.com, which the cloud
+        # network blocks; /videos works through graph.facebook.com.)
+        if post.link and post.link not in text:
+            text = f"{text}\n\n{post.link}".strip()
+        data = {"file_url": public_url(post.video), "description": text}
+        if post.meta.get("title"):
+            data["title"] = str(post.meta["title"])
+        res = g.call("POST", f"{page_id}/videos", data)
+        return res.get("post_id") or res["id"]
     if images and post.link and post.link not in text:
         # Photo posts have no link preview; put the link in the text instead.
         text = f"{text}\n\n{post.link}".strip()
@@ -301,8 +336,8 @@ def public_url(img: str) -> str:
     except requests.RequestException:
         ok = False
     if not ok:
-        raise PublishError(f"{img} is not reachable at {url}. Instagram needs a public "
-                           "image URL: commit and push the image first (the repo must be public), "
+        raise PublishError(f"{img} is not reachable at {url}. Instagram and Facebook video need a "
+                           "public URL: commit and push the file first (the repo must be public), "
                            "or use an https URL in images.")
     return url
 
@@ -334,6 +369,14 @@ def wait_for_container(g: Graph, container_id: str, timeout: int = 300) -> None:
 def publish_instagram(g: Graph, page_id: str, post: Post) -> str:
     ig = instagram_user_id(g, page_id)
     caption = post.text_for("instagram")
+    if post.video:
+        data = {"media_type": "REELS", "video_url": public_url(post.video),
+                "caption": caption, "share_to_feed": "true"}
+        if post.cover:
+            data["cover_url"] = public_url(post.cover)
+        container = g.call("POST", f"{ig}/media", data)["id"]
+        wait_for_container(g, container, timeout=900)
+        return g.call("POST", f"{ig}/media_publish", {"creation_id": container})["id"]
     urls = [public_url(i) for i in post.images]
     if len(urls) == 1:
         container = g.call("POST", f"{ig}/media", {"image_url": urls[0], "caption": caption})["id"]

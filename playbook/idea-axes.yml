@@ -1,0 +1,72 @@
+# Axes of the idea engine (playbook/idea-engine.md). scripts/ideas.py samples
+# fresh combinations from these lists. Add to any list freely; keep the keys
+# short and stable, because playbook/idea-bank.md refers to them.
+#
+# weight: higher = picked more often. The weekly review (playbook/daily-run.md)
+# raises the weight of what performed and lowers what didn't.
+
+personas:
+  grill:     {label: "مطعم مشويات / كبابجي", weight: 3}
+  koshary:   {label: "محل كشري / فول وطعمية", weight: 2}
+  cafe:      {label: "كافيه / كوفي شوب", weight: 3}
+  fastfood:  {label: "بيتزا / برجر / فاست فود", weight: 3}
+  chain:     {label: "صاحب أكتر من فرع", weight: 2}
+  cloud:     {label: "مطبخ دليفري (كلاود كيتشن)", weight: 2}
+  bakery:    {label: "حلواني / مخبز", weight: 1}
+  juice:     {label: "محل عصير", weight: 1}
+  newowner:  {label: "لسه فاتح مطعم جديد", weight: 2}
+
+# Each pain names the features that solve it (keys in `features` below), so
+# a sampled combination always makes sense.
+pains:
+  recipe_cost:   {label: "الطبق بيبيع كتير بس مش بيكسب (التكلفة مش معروفة)", money: true, weight: 3, features: [recipes, product_profit, cost_history]}
+  drawer_short:  {label: "الدرج ناقص آخر الوردية", money: true, weight: 3, features: [shift_cash, expenses, audit_log]}
+  stock_leak:    {label: "الخامات بتخلص أسرع من المبيعات (هدر/سرقة)", money: true, weight: 3, features: [stocktaking, waste, stock_report, recipes]}
+  partner_trust: {label: "الشريك/المالك مش واثق في الأرقام", money: true, weight: 2, features: [audit_log, permissions, shift_report, ai_assistant]}
+  kitchen_lost:  {label: "المطبخ بينسى أوردرات / بيعمل غلط", money: true, weight: 2, features: [kds, kitchen_print, order_changes]}
+  peak_chaos:    {label: "زحمة الذروة والطوابير", money: true, weight: 2, features: [cashier_speed, captain_mode, peak_hours, kds]}
+  delivery_fee:  {label: "عمولة تطبيقات الدليفري واكلة المكسب", money: true, weight: 3, features: [web_orders, channels_report]}
+  discount_abuse: {label: "خصومات وموظفين بيجاملوا على حسابك", money: true, weight: 2, features: [permissions, discount_by_type, audit_log]}
+  blind_branch:  {label: "الفرع التاني مش شايفه", money: true, weight: 2, features: [platform, period_compare, transfers]}
+  paper_close:   {label: "قفل اليوم بياخد ساعة بالورقة", money: false, weight: 2, features: [shift_report, today_report, excel_export]}
+  no_numbers:    {label: "مش عارف إيه الصنف اللي بيكسب وإيه اللي بيخسر", money: true, weight: 3, features: [product_profit, products_report, peak_hours]}
+  tax_panic:     {label: "الضرايب آخر الشهر والدفاتر", money: true, weight: 1, features: [tax_rules, tax_report]}
+  credit_customers: {label: "زباين بالآجل والفلوس مش بترجع", money: true, weight: 1, features: [credit, customers]}
+  cashier_comm:  {label: "عمولة الكاشير/الويتر بتتحسب غلط", money: true, weight: 1, features: [cashier_commission]}
+  avg_spend:     {label: "مش عارف الفرد بيصرف كام", money: true, weight: 1, features: [guests, today_report]}
+  hidden_fees:   {label: "رسوم الخدمة والتغليف مش بتتحسب", money: true, weight: 1, features: [fees]}
+  cafe_rentals:  {label: "شيشة/بلايستيشن بالساعة والحساب بالتخمين", money: true, weight: 1, features: [equipment]}
+  owner_away:    {label: "صاحب المطعم مسافر/مش موجود", money: false, weight: 2, features: [ai_assistant, platform, today_report]}
+
+# Turbo POS features. Details, screens and what is verified: playbook/features.md.
+features: [recipes, product_profit, cost_history, shift_cash, expenses, audit_log,
+  stocktaking, waste, stock_report, permissions, shift_report, ai_assistant, kds,
+  kitchen_print, order_changes, cashier_speed, captain_mode, peak_hours, web_orders,
+  channels_report, discount_by_type, platform, period_compare, transfers, today_report,
+  excel_export, products_report, tax_rules, tax_report, credit, customers,
+  cashier_commission, guests, fees, equipment]
+
+hooks:
+  shock_number:  {label: "رقم صادم بالجنيه", example: "الكباب ده باع بـ 3300… وكسب 22 جنيه بس!", weight: 3}
+  loss_unknown:  {label: "خسارة إنت مش شايفها", example: "مطعمك بيخسر 400 جنيه كل يوم… ومحدش واخد باله", weight: 3}
+  question:      {label: "سؤال مباشر لصاحب المطعم", example: "تعرف الطبق اللي بتبيعه أكتر… بيكسّبك كام؟", weight: 2}
+  pov:           {label: "POV / موقف من الواقع", example: "POV: الساعة 12 بالليل والدرج ناقص 350", weight: 2}
+  signs:         {label: "3 علامات إن…", example: "3 علامات إن الخامات بتتسرق من مطبخك", weight: 2}
+  myth:          {label: "خرافة × حقيقة", example: "«أنا شايف كل حاجة بعيني»… متأكد؟", weight: 1}
+  before_after:  {label: "قبل وبعد", example: "قفل اليوم: ساعة بالورقة ← دقيقة", weight: 2}
+  quiz:          {label: "تحدي / احسبها معايا", example: "احسبها: طبق بـ 185 وتكلفته… كسبت كام؟", weight: 2}
+  confession:    {label: "قصة صاحب مطعم", example: "صاحب مطعم قالي: «أنا بشتغل ببلاش»", weight: 1}
+  speed:         {label: "في X ثانية", example: "من الكاشير للمطبخ في 3 ثواني", weight: 2}
+
+frames:
+  story:     "رحلة من مشكلة لحل (بطل = صاحب المطعم)"
+  math:      "الحسبة خطوة بخطوة بالأرقام"
+  checklist: "قائمة / علامات / أخطاء"
+  howto:     "إزاي تعملها في Turbo خطوة بخطوة"
+  compare:   "قبل × بعد / ورقة × سيستم"
+  flow:      "رحلة الأوردر جوه السيستم"
+
+formats:
+  explainer: {label: "Reel شرح: مشكلة ← حل (turbo-pos-reel)", weight: 2, frames: [story, math, compare]}
+  motion:    {label: "Reel موشن جرافيك (turbo-pos-motion-video)", weight: 1, frames: [flow, compare, howto]}
+  carousel:  {label: "كاروسيل إنستجرام/فيسبوك (carousel-kit)", weight: 2, frames: [checklist, math, howto, compare]}
