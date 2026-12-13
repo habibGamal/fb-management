@@ -89,5 +89,5 @@ followers (4 on FB) and had the most link/post clicks (7).
    Followers grew only while posting. Target 3 reels a week at a fixed time.
 7. **FB and IG reward different posts.** Oct 23 got 34 FB plays but 120 IG
    reach with the best IG conversation. Don't judge a topic on one platform.
-8. **Captions help IG.** The three caption-less reels (Apr 26, May 5) were the
-   weakest on IG (30 and 67 reach). Always ship a caption with keywords.
+8. **Captions likely help IG.** Two of the three caption-less reels (Apr 26,
+   May 5) were the weakest on IG (30 and 67 reach). Always ship a caption.
