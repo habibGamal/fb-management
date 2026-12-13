@@ -1,6 +1,6 @@
 ---
-name: turbo-pos-reel
-description: Make a 9:16 Egyptian Arabic explainer reel for Turbo POS (Habib's restaurant POS): problem-to-solution story, real app screens, ElevenLabs voice, Remotion. Use whenever Habib asks for a Turbo POS reel or video.
+name: "turbo-pos-reel"
+description: "Make a 9:16 Egyptian Arabic explainer reel for Turbo POS (Habib's restaurant POS): problem-to-solution story, real app screens, ElevenLabs voice, Remotion. Use whenever Habib asks for a Turbo POS reel or video."
 ---
 
 # Turbo POS reel
