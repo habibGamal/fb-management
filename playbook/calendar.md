@@ -31,7 +31,7 @@ Status follows `idea-bank.md`. Fill `Post` with the post file once it exists.
 | Date | Slot | Idea | Format | Status | Post |
 |---|---|---|---|---|---|
 | 2026-12-19 Sat | 16:30 | I002 drawer short | carousel | planned | |
-| 2026-12-20 Sun | 16:30 | I001 kebab 22 EGP (short cut) | explainer | planned (needs reel source, see README "Blockers") | |
+| 2026-12-20 Sun | 16:30 | I001 kebab 22 EGP (short cut) | explainer | planned | |
 | 2026-12-22 Tue | 16:30 | I003 cashier → kitchen in 3 s | motion | planned | |
 | 2026-12-23 Wed | 16:30 | I008 burger cost quiz | carousel | planned | |
 | 2026-12-24 Thu | 16:30 | I004 delivery app commission | explainer | planned | |

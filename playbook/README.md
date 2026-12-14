@@ -55,11 +55,10 @@ approval_mode: review
 
 ## Blockers to clear
 
-- **Explainer reel source missing in this project.** The `turbo-pos-reel` skill
-  starts from `/mnt/project-files/turbo-videos/turbo-recipe-reel-v5-source.tgz`,
-  which isn't in this project's files. Until Habib uploads it (and
-  `turbo-recipe-reel-v5.mp4`) here, explainers must be rebuilt from scratch in
-  Remotion following the skill's look rules: budget a full session for the first one.
+- **Explainer reel source: in place since 2026-12-14.** Habib uploaded
+  `turbo-recipe-reel-v5-source.tgz` (Remotion project `recipe-reel3`), now at
+  `/mnt/project-files/turbo-videos/` as the `turbo-pos-reel` skill expects. The
+  final v5 mp4 isn't there; `turbo-recipe-reel-v3.mp4` is, for reference.
 - **Video publishing is new and untested live.** `publish.py` sends videos to
   Facebook (`/videos`) and Instagram (`REELS`) by public GitHub URL. The first
   real reel post is its test: check both platforms right after.
