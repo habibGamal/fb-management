@@ -45,7 +45,7 @@ Inputs it builds on: `docs/brand-profile.md`, `docs/performance.md`,
 approval_mode: review
 ```
 
-- `review` (current): Claude produces everything as `status: draft` and only
+- `review` (current, chosen by Habib on 2026-12-14): Claude produces everything as `status: draft` and only
   sets `ready` after Habib approves (the Friday batch approves scripts/texts; the
   daily report shows the finished piece for a final «تمام»). Comment replies are
   drafted, not posted.
