@@ -12,7 +12,7 @@ them unattractive, not built on real problems, and too alike. Don't revive them.
 |---|---|---|---|---|---|---|---|---|
 | I016 | new | carousel | item_after_pay | item_changes | tricks_list | «4 حيل بيعملها الكاشير في الدرج… ومش هتاخد بالك من ولا واحدة» (شيل صنف بعد الدفع، خصم الصحاب، إلغاء بعد الكاش، «السيستم هنج») | | |
 | I017 | new | explainer | wrong_suspect | shift_cash | wrong_suspect | «الدرج ناقص 600 جنيه… واتهمت الكاشير. وطلع بريء» (مصروف 450 + مرتجع 300 محدش كتبهم؛ العجز الحقيقي 75) | | |
-| I018 | new | carousel | heavy_hand | recipes | math_reveal | «30 جرام لحمة زيادة في الساندوتش… = 2,658 جنيه في اليوم» (30 جم × 200 = 6 كيلو × 443) | | |
+| I018 | drafted | carousel | heavy_hand | recipes | math_reveal | «30 جرام لحمة زيادة في الساندوتش… = 2,658 جنيه في اليوم» (30 جم × 200 = 6 كيلو × 443) | | |
 | I019 | new | explainer | kandouz_443 | cost_history | news_react | «الكندوز بقى بـ 443 جنيه الكيلو… والمنيو بتاعك لسه بأسعار الصيف؟» | | |
 | I020 | new | motion | forty_minutes | kds | speed_demo | ريفيو ⭐ «نسيونا»… ← نفس الأوردر على شاشة المطبخ بعدّاد الوقت لحد «تم» | | |
 | I021 | new | explainer | item_after_pay | item_changes | detective | «الزبون دفع 320… والفاتورة 240. الـ 80 جنيه راحوا فين؟» (verify the «تعديلات وحركات الأصناف للكاشير» screen) | | |
