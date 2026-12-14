@@ -30,7 +30,7 @@ Status follows `idea-bank.md`. Fill `Post` with the post file once it exists.
 
 | Date | Slot | Idea | Format | Status | Post |
 |---|---|---|---|---|---|
-| 2026-12-19 Sat | 16:30 | I018 30 g extra meat = 2,658/day | carousel | drafted | posts/2026-12/2026-12-19-heavy-hand-meat.md |
+| 2026-12-19 Sat | 16:30 | I018 30 g extra meat = 2,658/day | carousel | planned | |
 | 2026-12-20 Sun | 16:30 | I017 drawer short 600, cashier innocent | explainer | planned | |
 | 2026-12-22 Tue | 16:30 | I020 «نسيونا» → KDS timer | motion | planned | |
 | 2026-12-23 Wed | 16:30 | I016 4 cashier tricks | carousel | planned | |
