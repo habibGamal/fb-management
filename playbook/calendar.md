@@ -30,11 +30,11 @@ Status follows `idea-bank.md`. Fill `Post` with the post file once it exists.
 
 | Date | Slot | Idea | Format | Status | Post |
 |---|---|---|---|---|---|
-| 2026-12-19 Sat | 16:30 | I002 drawer short | carousel | planned | |
-| 2026-12-20 Sun | 16:30 | I001 kebab 22 EGP (short cut) | explainer | planned | |
-| 2026-12-22 Tue | 16:30 | I003 cashier → kitchen in 3 s | motion | planned | |
-| 2026-12-23 Wed | 16:30 | I008 burger cost quiz | carousel | planned | |
-| 2026-12-24 Thu | 16:30 | I004 delivery app commission | explainer | planned | |
+| 2026-12-19 Sat | 16:30 | I018 30 g extra meat = 2,658/day | carousel | planned | |
+| 2026-12-20 Sun | 16:30 | I017 drawer short 600, cashier innocent | explainer | planned | |
+| 2026-12-22 Tue | 16:30 | I020 «نسيونا» → KDS timer | motion | planned | |
+| 2026-12-23 Wed | 16:30 | I016 4 cashier tricks | carousel | planned | |
+| 2026-12-24 Thu | 16:30 | I019 كندوز 443, menu still summer prices | explainer | planned | |
 
 ## Season hooks (dates approximate: verify each year)
 

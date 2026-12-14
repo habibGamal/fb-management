@@ -10,7 +10,7 @@ Page and Instagram `@turbo.software01`.
 ## The system
 
 ```
-            analytics/ (insights.py)  ──►  learnings.md ──► weights in idea-axes.yml
+            analytics/ (insights.py)  ──►  learnings.md ──► weights in idea-axes.yml ◄── pain-library.md (real scenes)
                     ▲                                              │
                     │                                              ▼
    publish.py ◄── posts/ + media/ ◄── produce (formats/) ◄── calendar.md ◄── idea-bank.md ◄── ideas.py + idea-engine.md
@@ -22,7 +22,8 @@ Page and Instagram `@turbo.software01`.
 |---|---|
 | [`daily-run.md`](daily-run.md) | The runbook: publish → measure → engage → ideas → produce → report; Friday review + plan |
 | [`idea-engine.md`](idea-engine.md) | How ideas are generated, scored and mixed across the three formats; hook rules |
-| [`idea-axes.yml`](idea-axes.yml) | Personas, pains, features, hooks, frames, formats, with weights |
+| [`pain-library.md`](pain-library.md) | How to find and check real restaurant scenes, and the sources behind them |
+| [`idea-axes.yml`](idea-axes.yml) | Scenes (real moments), angles, features, formats, with weights |
 | [`idea-bank.md`](idea-bank.md) | Every idea and its status and results |
 | [`calendar.md`](calendar.md) | Weekly rhythm, next week's plan, season hooks |
 | [`learnings.md`](learnings.md) | What works, with evidence, and the KPIs |

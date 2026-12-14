@@ -46,9 +46,10 @@ report, hourly chart). Anything else needs a fresh capture (see the motion skill
 | channels_report | أداء القنوات (صالة، تيك أواي، دليفري، موقع) | admin/reports.md | |
 | cashier_commission | تقرير عمولات الكاشير | admin/reports.md | |
 | excel_export | تصدير Excel لكل التقارير | admin/reports.md | |
-| permissions | المستخدمون والأدوار والصلاحيات، صلاحية الخصم لكل نوع طلب | admin/users.md | |
+| permissions | المستخدمون والأدوار والصلاحيات: «إلغاء الطلبات»، «تطبيق خصم على الطلبات والأصناف»، الخصم لكل نوع طلب | admin/users.md | |
 | discount_by_type | «الخصم حسب نوع الطلب» | admin/users.md, CHANGELOG | new |
-| audit_log | سجل التعديلات (مين عمل إيه وإمتى) | admin (AuditLogs resource) | verify the screen first |
+| item_changes | «تعديلات وحركات الأصناف للكاشير»: كل صنف اتشال أو كميته قلّت بعد الحفظ، الكمية قبل وبعد، القيمة، الوقت، مع تصدير | admin reports (CashierItemChangesTableWidget) | verify the screen and who sees it before claiming |
+| audit_log | «سجل التعديلات»: كل تعديل حساس (مصروفات، إيرادات، حذف رسوم، حذف منتج) مين ومتى وليه، ولا يمكن تعديله أو حذفه | admin/expenses-revenues.md | verify the screen first |
 | tax_rules | قواعد ضرائب لكل فئة ونوع طلب | admin/tax-rules.md | |
 | tax_report | تقرير الضرائب | admin/tax-report.md | |
 | platform | المنصة المركزية: تقارير كل الفروع من مكان واحد | integrations/platform.md | |
@@ -62,5 +63,5 @@ restaurant content.
 
 Weekly (see `daily-run.md`, Friday): read `CHANGELOG.md` "Unreleased" in the
 product repo. A new user-facing feature becomes a row here, a key in
-`idea-axes.yml` (under `features` and the pains it solves) and at least one idea
-in `idea-bank.md` with the angle "جديد في Turbo".
+`idea-axes.yml` (`features`, plus the scenes it solves) and, if a real scene
+fits it, an idea in `idea-bank.md`.

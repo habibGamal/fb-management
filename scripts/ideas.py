@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Suggest fresh content-idea combinations for Turbo POS.
+"""Suggest fresh content ideas for Turbo POS, starting from real scenes.
 
-Samples (pain × feature × persona × hook × frame × format) from
-playbook/idea-axes.yml, weighted by each item's `weight`, and skips
-combinations already in playbook/idea-bank.md. Prints ready-to-paste
-idea-bank rows; Claude then writes the actual hook line and title for each
-(see playbook/idea-engine.md). Nothing is written to disk.
+Samples (scene × angle × format × feature) from playbook/idea-axes.yml,
+weighted by `weight`, and keeps variety: it skips combinations already in
+playbook/idea-bank.md, rests the clusters and angles used in the last few
+ideas, and never repeats a cluster or angle inside one batch. Claude then
+writes the hook line for each (playbook/idea-engine.md). Nothing is written.
 
 Usage:
-    python scripts/ideas.py                 # 6 suggestions
+    python scripts/ideas.py                    # 6 suggestions
     python scripts/ideas.py -n 10 --format carousel
-    python scripts/ideas.py --pain drawer_short
-    python scripts/ideas.py --seed 42       # reproducible
+    python scripts/ideas.py --cluster kitchen
+    python scripts/ideas.py --seed 42          # reproducible
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 AXES = ROOT / "playbook" / "idea-axes.yml"
 BANK = ROOT / "playbook" / "idea-bank.md"
-COLS = ["id", "status", "format", "pain", "feature", "persona", "hook", "title", "post", "result"]
+COLS = ["id", "status", "format", "scene", "feature", "angle", "hook", "post", "result"]
 
 
 def bank_rows() -> list[dict]:
@@ -40,60 +40,69 @@ def bank_rows() -> list[dict]:
     return rows
 
 
-def pick(rng: random.Random, items: dict, keys: list[str] | None = None) -> str:
-    keys = keys or list(items)
-    weights = [float((items.get(k) or {}).get("weight", 1)) if isinstance(items.get(k), dict) else 1.0
-               for k in keys]
-    return rng.choices(keys, weights=weights, k=1)[0]
+def weighted(rng: random.Random, items: dict, keys: list[str]) -> str:
+    return rng.choices(keys, weights=[float(items[k].get("weight", 1)) for k in keys], k=1)[0]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-n", type=int, default=6)
     ap.add_argument("--format", choices=["explainer", "motion", "carousel"])
-    ap.add_argument("--pain")
+    ap.add_argument("--cluster")
     ap.add_argument("--seed", type=int)
     args = ap.parse_args()
 
     axes = yaml.safe_load(AXES.read_text(encoding="utf-8"))
+    scenes, angles = axes["scenes"], axes["angles"]
+    if args.cluster and args.cluster not in axes["clusters"]:
+        sys.exit(f"unknown cluster {args.cluster!r}; choose from: {', '.join(axes['clusters'])}")
+
     rows = bank_rows()
-    used = {(r["pain"], r["feature"], r["format"]) for r in rows if r.get("status") != "dropped"}
-    recent_pains = [r["pain"] for r in rows[-6:]]
+    live = [r for r in rows if r.get("status") != "dropped"]
+    used = {(r["scene"], r["angle"], r["format"]) for r in live}
+    recent = live[-4:]
+    rest_clusters = {scenes[r["scene"]]["cluster"] for r in recent if r["scene"] in scenes}
+    rest_angles = {r["angle"] for r in recent}
     next_id = max([int(r["id"][1:]) for r in rows if r["id"][1:].isdigit()] or [0]) + 1
 
-    if args.pain and args.pain not in axes["pains"]:
-        sys.exit(f"unknown pain {args.pain!r}; choose from: {', '.join(axes['pains'])}")
     rng = random.Random(args.seed)
-    out, tries = [], 0
-    while len(out) < args.n and tries < 5000:
-        tries += 1
-        pain = args.pain or pick(rng, axes["pains"])
-        if not args.pain and pain in recent_pains and rng.random() < 0.7:
-            continue  # rest pains used in the last 6 ideas
-        fmt = args.format or pick(rng, axes["formats"])
-        feature = rng.choice(axes["pains"][pain]["features"])
-        if (pain, feature, fmt) in used:
+    out: list[dict] = []
+    for _ in range(5000):
+        if len(out) >= args.n:
+            break
+        pool = [k for k in scenes if not args.cluster or scenes[k]["cluster"] == args.cluster]
+        scene = weighted(rng, scenes, pool)
+        cluster = scenes[scene]["cluster"]
+        batch_clusters = {scenes[o["scene"]]["cluster"] for o in out}
+        if not args.cluster and (cluster in batch_clusters or
+                                 (cluster in rest_clusters and rng.random() < 0.8)):
             continue
-        used.add((pain, feature, fmt))
-        out.append({
-            "id": f"I{next_id + len(out):03d}", "status": "new", "format": fmt, "pain": pain,
-            "feature": feature, "persona": pick(rng, axes["personas"]),
-            "hook": pick(rng, axes["hooks"]),
-            "frame": rng.choice(axes["formats"][fmt]["frames"]),
-        })
+        angle_pool = [a for a in scenes[scene].get("angles") or angles
+                      if not args.format or args.format in angles[a]["formats"]]
+        if not angle_pool:
+            continue
+        angle = weighted(rng, angles, angle_pool)
+        if angle in {o["angle"] for o in out} or (angle in rest_angles and rng.random() < 0.8):
+            continue
+        fmt = args.format or rng.choice(angles[angle]["formats"])
+        if (scene, angle, fmt) in used:
+            continue
+        used.add((scene, angle, fmt))
+        out.append({"id": f"I{next_id + len(out):03d}", "scene": scene, "angle": angle, "format": fmt,
+                    "feature": rng.choice(scenes[scene]["features"])})
     if not out:
-        print("No fresh combination left for these filters: add pains/features to idea-axes.yml.")
+        print("No fresh combination left for these filters: add scenes or angles to idea-axes.yml.")
         return 1
 
-    print("Fresh combinations (write the hook line and title, then paste into playbook/idea-bank.md):\n")
+    print("Fresh ideas (write a hook line for each, then paste the rows into playbook/idea-bank.md):\n")
     for o in out:
-        p, h = axes["pains"][o["pain"]], axes["hooks"][o["hook"]]
-        print(f"- {o['id']} [{o['format']}/{o['frame']}] pain: {p['label']} · feature: {o['feature']} · "
-              f"persona: {axes['personas'][o['persona']]['label']} · hook: {h['label']} (e.g. {h['example']})")
+        s, a = scenes[o["scene"]], angles[o["angle"]]
+        print(f"- {o['id']} [{o['format']} · {o['angle']}] {s['scene']}\n"
+              f"    angle: {a['how']}\n    feature: {o['feature']} · source: {s.get('source', '?')}")
     print("\nRows:\n")
     for o in out:
-        print(f"| {o['id']} | new | {o['format']} | {o['pain']} | {o['feature']} | {o['persona']} | "
-              f"{o['hook']} | <hook line + title> | | |")
+        print(f"| {o['id']} | new | {o['format']} | {o['scene']} | {o['feature']} | {o['angle']} | "
+              f"<hook line> | | |")
     return 0
 
 

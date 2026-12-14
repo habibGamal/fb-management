@@ -61,10 +61,10 @@ From the comment list in step 2:
 
 ## Step 4: gather ideas (15 min)
 
-Follow `idea-engine.md` §2: run `python scripts/ideas.py -n 6`, remix this week's
-winners, check the product `CHANGELOG.md`, the comments, and the season table.
-Add 2–4 scored ideas to `idea-bank.md`. Keep at least **10 `new` ideas** with
-Proof ≥ 3 in the bank at all times.
+Follow `idea-engine.md` §2–3: run `python scripts/ideas.py -n 6`, remix this
+week's winners, turn real comments into scenes. Keep only ideas that pass the
+checklist in §3; write their hook lines and add 2–4 to `idea-bank.md`. Keep at
+least **10 `new` ideas** in the bank at all times.
 
 ## Step 5: produce (most of the session)
 
@@ -113,19 +113,21 @@ When he approves a draft, set it to `ready`, commit, push.
 1. **Review** (`analytics/latest.csv`, `analytics/history.csv`): rank the week's
    posts by the KPIs in `learnings.md`. Write 1–3 findings with evidence in the
    `learnings.md` log, and adjust `weight` values in `playbook/idea-axes.yml`
-   (+1 for a pain/hook/format/persona that won, −1 for one that lost twice in a row;
+   (+1 for a scene/angle that won, −1 for one that lost twice in a row;
    minimum 1).
-2. **Product check:** read `CHANGELOG.md` "Unreleased" in the product repo; update
+2. **New scenes:** spend 20 min on `pain-library.md` "Where to look" and add 2+
+   new scenes (with sources) to `idea-axes.yml`.
+3. **Product check:** read `CHANGELOG.md` "Unreleased" in the product repo; update
    `features.md` and `idea-axes.yml` for new user-facing features.
-3. **Plan** next week's 5 slots in `calendar.md` from the highest-scoring `new`
-   ideas, following the mixing rules in `idea-engine.md` §4 (no format twice in a
+4. **Plan** next week's 5 slots in `calendar.md` from the highest-scoring `new`
+   ideas, following the mixing rules in `idea-engine.md` §5 (no format twice in a
    row, same atom spread over 7–10 days). Set them `planned`.
-4. **Approval batch:** send Habib one message with the 5 items: for reels the full
+5. **Approval batch:** send Habib one message with the 5 items: for reels the full
    spoken script (explainer) or the hook line + scenes (motion); for carousels the
    slide texts; plus captions. When he answers, set each OK'd idea to `approved`
    and note his edits. Ask once; if he hasn't answered by Saturday's run, produce
    only carousels (no voice credits spent) and ask again in the report.
-5. Commit and push.
+6. Commit and push.
 
 ## Monthly (first Friday)
 

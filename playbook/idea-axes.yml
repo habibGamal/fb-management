@@ -1,72 +1,126 @@
 # Axes of the idea engine (playbook/idea-engine.md). scripts/ideas.py samples
-# fresh combinations from these lists. Add to any list freely; keep the keys
-# short and stable, because playbook/idea-bank.md refers to them.
+# fresh combinations from these lists.
 #
-# weight: higher = picked more often. The weekly review (playbook/daily-run.md)
-# raises the weight of what performed and lowers what didn't.
+# Ideas start from a SCENE: one real moment in a restaurant owner's day, with a
+# who, a when and a money number. Features come last. How to find and check new
+# scenes: playbook/pain-library.md. Keep keys short and stable: idea-bank.md
+# refers to them.
+#
+# weight: higher = picked more often. The Friday review raises the weight of
+# what performed and lowers what didn't (minimum 1).
+# source: where the scene comes from. "common" = widely reported pattern, no
+# single source; anything else is a note or URL in pain-library.md.
+
+clusters:
+  cashier:  "الكاشير والدرج"
+  kitchen:  "المطبخ والخامات"
+  delivery: "الدليفري والتطبيقات"
+  prices:   "الأسعار والمكسب"
+  trust:    "الشركا والثقة والغياب"
+  guests:   "الزباين"
+  staff:    "الموظفين والزحمة"
+  owner:    "حياة صاحب المطعم"
+
+scenes:
+  # --- cashier ---
+  item_after_pay:  {cluster: cashier, weight: 3, source: luqmah, angles: [tricks_list, detective, math_reveal, pov_skit], features: [item_changes, permissions, audit_log],
+    scene: "الزبون دفع 320 ومشي. الكاشير شال صنف من الفاتورة بعدها… الفاتورة بقت 240 والدرج مظبوط. الـ 80 راحت فين؟"}
+  friends_discount: {cluster: cashier, weight: 3, source: alcashier, angles: [math_reveal, tricks_list, quiz, pov_skit], features: [discount_by_type, permissions],
+    scene: "كل يوم 3 أوردرات «صحاب الكاشير» بخصم 50%. في الشهر ده كام؟"}
+  cancel_after_cash: {cluster: cashier, weight: 2, source: luqmah, angles: [tricks_list, detective], features: [permissions, item_changes],
+    scene: "أوردر اتدفع كاش، الزبون مشي، والأوردر اتلغى بعدها بـ 10 دقايق «عشان اتسجل غلط»"}
+  wrong_suspect:   {cluster: cashier, weight: 3, source: luqmah, angles: [wrong_suspect, myth_bust, detective], features: [shift_cash, expenses],
+    scene: "الدرج ناقص 600 واتهمت الكاشير… وطلع فيه مصروف 450 ومرتجع 300 محدش كتبهم. العجز الحقيقي 75 بس"}
+  system_hang:     {cluster: cashier, weight: 1, source: common, angles: [pov_skit, tricks_list, detective], features: [item_changes, audit_log],
+    scene: "«السيستم هنج يا ريس» وأوردر اتمسح… وده بيحصل كل خميس"}
+  visa_or_cash:    {cluster: cashier, weight: 1, source: common, angles: [detective, pov_skit], features: [shift_report, today_report],
+    scene: "الزبون دفع فيزا والكاشير سجّلها كاش (أو العكس)، وآخر الليل الحسبة مش راكبة"}
+  # --- kitchen ---
+  heavy_hand:      {cluster: kitchen, weight: 3, source: math, angles: [math_reveal, quiz, pov_skit, myth_bust], features: [recipes, stocktaking],
+    scene: "الشيف بيحط 180 جرام لحمة بدل 150 «عشان الزبون يتبسط». 30 جرام × 200 ساندوتش = 6 كيلو كندوز في اليوم"}
+  missing_chicken: {cluster: kitchen, weight: 3, source: common, angles: [myth_bust, detective, wrong_suspect], features: [stocktaking, waste, stock_report],
+    scene: "جرد آخر الشهر: ناقص 12 كيلو فراخ. المطبخ بيقول اتباعت، والكاشير بيقول لأ"}
+  silent_waste:    {cluster: kitchen, weight: 2, source: common, angles: [math_reveal, quiz], features: [waste],
+    scene: "طبق رجع من الصالة «اتعمل غلط» واترمى… ومحدش سجله. 4 أطباق في اليوم"}
+  small_things:    {cluster: kitchen, weight: 2, source: alcashier, angles: [math_reveal, quiz, tricks_list], features: [recipes, stock_report],
+    scene: "العيش والصوص والعلبة والكيس «حاجات صغيرة»… بس هي 14 جنيه في كل أوردر دليفري"}
+  double_cooked:   {cluster: kitchen, weight: 2, source: common, angles: [speed_demo, before_after, pov_skit], features: [kds, kitchen_print],
+    scene: "ورقة الأوردر اتطبعت مرتين، المطبخ عمل الطلب مرتين، واحد اترمى"}
+  forty_minutes:   {cluster: kitchen, weight: 2, source: common, angles: [speed_demo, pov_skit, before_after], features: [kds],
+    scene: "الأوردر قعد 40 دقيقة والزبون كتب ريفيو نجمة واحدة: «نسيونا»"}
+  # --- delivery ---
+  app_commission:  {cluster: delivery, weight: 3, source: enterprise, angles: [quiz, math_reveal, news_react, owner_voice], features: [web_orders, channels_report],
+    scene: "أوردر 400 جنيه من التطبيق… التطبيق بياخد منه 60 لـ 100 جنيه عمولة (15–25%)"}
+  replacement_order: {cluster: delivery, weight: 2, source: ahlmasr, angles: [owner_voice, pov_skit], features: [web_orders, customers],
+    scene: "الأوردر وصل بارد ومفتوح، الزبون اشتكى، والمطعم بعت أوردر تاني على حسابه"}
+  driver_cash:     {cluster: delivery, weight: 1, source: luqmah, angles: [detective, tricks_list], features: [shift_cash],
+    scene: "الطيار رجع بالفلوس ناقصة 50 ويقول «دي مصاريف التوصيل»"}
+  # --- prices ---
+  kandouz_443:     {cluster: prices, weight: 3, source: banker, angles: [news_react, math_reveal, quiz], features: [recipes, cost_history, product_profit],
+    scene: "الكندوز بقى 443 جنيه الكيلو، والمنيو لسه بأسعار الصيف"}
+  bestseller_loser: {cluster: prices, weight: 3, source: approved_reel, angles: [math_reveal, quiz, detective, myth_bust], features: [product_profit, recipes],
+    scene: "أكتر صنف بيتباع عندك… هو أقل صنف بيكسّبك (الكباب باع بـ 3300 وكسب 22)"}
+  bogo_offer:      {cluster: prices, weight: 2, source: common, angles: [math_reveal, quiz, myth_bust], features: [product_profit, discount_by_type],
+    scene: "عرض «اتنين بسعر واحد» زوّد الزحمة… والمكسب آخر الشهر قلّ"}
+  # --- trust ---
+  partner_doubt:   {cluster: trust, weight: 2, source: common, angles: [pov_skit, detective, wrong_suspect], features: [today_report, audit_log, ai_assistant],
+    scene: "الشريك: «المحل مليان كل يوم… أمال الفلوس فين؟»"}
+  owner_away:      {cluster: trust, weight: 2, source: common, angles: [pov_skit, day_in_life, speed_demo], features: [ai_assistant, platform],
+    scene: "صاحب المطعم في المصيف وكل ساعة بيتصل بالكاشير: «عملنا كام؟»"}
+  second_branch:   {cluster: trust, weight: 2, source: common, angles: [detective, before_after], features: [platform, period_compare],
+    scene: "فتح فرع تاني… ومن يومها الفرع الأول بقى بيعمل أقل ومش عارف ليه"}
+  # --- guests ---
+  credit_tab:      {cluster: guests, weight: 1, source: common, angles: [pov_skit, math_reveal], features: [credit, customers],
+    scene: "«هحاسبك آخر الشهر يا معلم»… وبقالها 3 شهور"}
+  lost_regular:    {cluster: guests, weight: 1, source: common, angles: [detective, pov_skit], features: [customers],
+    scene: "زبون كان بيطلب كل يوم خميس… بقاله شهر مطلبش ومحدش خد باله"}
+  per_person:      {cluster: guests, weight: 1, source: common, angles: [quiz, math_reveal], features: [guests, today_report],
+    scene: "الترابيزة فيها 4 والحساب 180؟ الفرد عندك بيصرف كام؟"}
+  # --- staff ---
+  friday_rush:     {cluster: staff, weight: 2, source: common, angles: [speed_demo, pov_skit, day_in_life], features: [cashier_speed, kds],
+    scene: "كاشير جديد، أول يوم، وزحمة الجمعة بعد الصلاة"}
+  waiter_handwriting: {cluster: staff, weight: 2, source: common, angles: [before_after, pov_skit, speed_demo], features: [captain_mode, kitchen_print],
+    scene: "الويتر كاتب الأوردر في ورقة، والمطبخ مش فاهم «بدون بصل» ولا «زيادة صوص»"}
+  ramadan_iftar:   {cluster: staff, weight: 2, source: season, angles: [speed_demo, day_in_life, before_after], features: [kds, peak_hours],
+    scene: "رمضان: 150 أوردر لازم يطلعوا في آخر 20 دقيقة قبل المغرب"}
+  # --- owner ---
+  calculator_2am:  {cluster: owner, weight: 2, source: common, angles: [day_in_life, before_after, pov_skit], features: [shift_report, today_report],
+    scene: "الساعة 2 بالليل، صاحب المطعم لسه بيقفل اليوم بالآلة الحاسبة والكشكول"}
+  eight_months:    {cluster: owner, weight: 2, source: egyptianstreets, angles: [myth_bust, quiz, before_after, news_react], features: [today_report, period_compare],
+    scene: "فاتح من 8 شهور ومش عارف هو كسبان ولا خسران (60% من المطاعم بتقفل في أول سنة)"}
+  rent_ratio:      {cluster: owner, weight: 1, source: egyptianstreets, angles: [quiz, math_reveal, news_react], features: [period_compare, excel_export],
+    scene: "الإيجار 50 ألف… محتاج تبيع كام في الشهر عشان تعيش؟ (الإيجار المفروض 10–18% من المبيعات)"}
+
+# Turbo POS features. Details, guide pages and screens: playbook/features.md.
+features: [recipes, product_profit, cost_history, shift_cash, expenses, audit_log,
+  item_changes, stocktaking, waste, stock_report, permissions, shift_report,
+  ai_assistant, kds, kitchen_print, order_changes, cashier_speed, captain_mode,
+  peak_hours, web_orders, channels_report, discount_by_type, platform,
+  period_compare, transfers, today_report, excel_export, products_report,
+  tax_rules, tax_report, credit, customers, cashier_commission, guests, fees,
+  equipment]
+
+# How the story is told. Each angle lists the formats it works in; each scene
+# lists the angles that make sense for it (scene.angles).
+angles:
+  tricks_list:  {weight: 3, formats: [carousel, explainer], how: "«4 حيل…»: قائمة حيل/أخطاء حقيقية، كل واحدة وإزاي تتقفل"}
+  math_reveal:  {weight: 3, formats: [carousel, explainer], how: "حسبة صغيرة بتكبر قدامك لحد رقم يوجع"}
+  wrong_suspect: {weight: 2, formats: [explainer, carousel], how: "تويست: اتهام الشخص الغلط، والأرقام بتبيّن الحقيقة"}
+  detective:    {weight: 2, formats: [explainer], how: "تحقيق: سؤال «راحوا فين؟» ودليل ورا دليل لحد التقرير"}
+  pov_skit:     {weight: 2, formats: [explainer, motion], how: "POV كوميدي من الموقف نفسه بصوت صاحب المطعم"}
+  news_react:   {weight: 2, formats: [carousel, explainer], how: "رد فعل على خبر حقيقي بالمصدر والتاريخ"}
+  myth_bust:    {weight: 1, formats: [carousel, explainer], how: "جملة كل صاحب مطعم بيقولها… وليه هي غلط"}
+  quiz:         {weight: 2, formats: [carousel], how: "احسبها إنت الأول، والإجابة في آخر سلايد"}
+  day_in_life:  {weight: 1, formats: [explainer, motion], how: "يوم صاحب المطعم من الفتح للقفل، والمشكلة بتظهر في نصه"}
+  owner_voice:  {weight: 1, formats: [carousel, explainer], how: "كلام صاحب مطعم حقيقي من خبر منشور (بالمصدر) وإحنا بنرد"}
+  speed_demo:   {weight: 2, formats: [motion], how: "المشكلة في جملة، والحل بيحصل قدامك في ثواني على الشاشة الحقيقية"}
+  before_after: {weight: 1, formats: [motion, carousel], how: "نفس اللحظة مرتين: من غير سيستم × مع Turbo"}
 
 personas:
-  grill:     {label: "مطعم مشويات / كبابجي", weight: 3}
-  koshary:   {label: "محل كشري / فول وطعمية", weight: 2}
-  cafe:      {label: "كافيه / كوفي شوب", weight: 3}
-  fastfood:  {label: "بيتزا / برجر / فاست فود", weight: 3}
-  chain:     {label: "صاحب أكتر من فرع", weight: 2}
-  cloud:     {label: "مطبخ دليفري (كلاود كيتشن)", weight: 2}
-  bakery:    {label: "حلواني / مخبز", weight: 1}
-  juice:     {label: "محل عصير", weight: 1}
-  newowner:  {label: "لسه فاتح مطعم جديد", weight: 2}
-
-# Each pain names the features that solve it (keys in `features` below), so
-# a sampled combination always makes sense.
-pains:
-  recipe_cost:   {label: "الطبق بيبيع كتير بس مش بيكسب (التكلفة مش معروفة)", money: true, weight: 3, features: [recipes, product_profit, cost_history]}
-  drawer_short:  {label: "الدرج ناقص آخر الوردية", money: true, weight: 3, features: [shift_cash, expenses, audit_log]}
-  stock_leak:    {label: "الخامات بتخلص أسرع من المبيعات (هدر/سرقة)", money: true, weight: 3, features: [stocktaking, waste, stock_report, recipes]}
-  partner_trust: {label: "الشريك/المالك مش واثق في الأرقام", money: true, weight: 2, features: [audit_log, permissions, shift_report, ai_assistant]}
-  kitchen_lost:  {label: "المطبخ بينسى أوردرات / بيعمل غلط", money: true, weight: 2, features: [kds, kitchen_print, order_changes]}
-  peak_chaos:    {label: "زحمة الذروة والطوابير", money: true, weight: 2, features: [cashier_speed, captain_mode, peak_hours, kds]}
-  delivery_fee:  {label: "عمولة تطبيقات الدليفري واكلة المكسب", money: true, weight: 3, features: [web_orders, channels_report]}
-  discount_abuse: {label: "خصومات وموظفين بيجاملوا على حسابك", money: true, weight: 2, features: [permissions, discount_by_type, audit_log]}
-  blind_branch:  {label: "الفرع التاني مش شايفه", money: true, weight: 2, features: [platform, period_compare, transfers]}
-  paper_close:   {label: "قفل اليوم بياخد ساعة بالورقة", money: false, weight: 2, features: [shift_report, today_report, excel_export]}
-  no_numbers:    {label: "مش عارف إيه الصنف اللي بيكسب وإيه اللي بيخسر", money: true, weight: 3, features: [product_profit, products_report, peak_hours]}
-  tax_panic:     {label: "الضرايب آخر الشهر والدفاتر", money: true, weight: 1, features: [tax_rules, tax_report]}
-  credit_customers: {label: "زباين بالآجل والفلوس مش بترجع", money: true, weight: 1, features: [credit, customers]}
-  cashier_comm:  {label: "عمولة الكاشير/الويتر بتتحسب غلط", money: true, weight: 1, features: [cashier_commission]}
-  avg_spend:     {label: "مش عارف الفرد بيصرف كام", money: true, weight: 1, features: [guests, today_report]}
-  hidden_fees:   {label: "رسوم الخدمة والتغليف مش بتتحسب", money: true, weight: 1, features: [fees]}
-  cafe_rentals:  {label: "شيشة/بلايستيشن بالساعة والحساب بالتخمين", money: true, weight: 1, features: [equipment]}
-  owner_away:    {label: "صاحب المطعم مسافر/مش موجود", money: false, weight: 2, features: [ai_assistant, platform, today_report]}
-
-# Turbo POS features. Details, screens and what is verified: playbook/features.md.
-features: [recipes, product_profit, cost_history, shift_cash, expenses, audit_log,
-  stocktaking, waste, stock_report, permissions, shift_report, ai_assistant, kds,
-  kitchen_print, order_changes, cashier_speed, captain_mode, peak_hours, web_orders,
-  channels_report, discount_by_type, platform, period_compare, transfers, today_report,
-  excel_export, products_report, tax_rules, tax_report, credit, customers,
-  cashier_commission, guests, fees, equipment]
-
-hooks:
-  shock_number:  {label: "رقم صادم بالجنيه", example: "الكباب ده باع بـ 3300… وكسب 22 جنيه بس!", weight: 3}
-  loss_unknown:  {label: "خسارة إنت مش شايفها", example: "مطعمك بيخسر 400 جنيه كل يوم… ومحدش واخد باله", weight: 3}
-  question:      {label: "سؤال مباشر لصاحب المطعم", example: "تعرف الطبق اللي بتبيعه أكتر… بيكسّبك كام؟", weight: 2}
-  pov:           {label: "POV / موقف من الواقع", example: "POV: الساعة 12 بالليل والدرج ناقص 350", weight: 2}
-  signs:         {label: "3 علامات إن…", example: "3 علامات إن الخامات بتتسرق من مطبخك", weight: 2}
-  myth:          {label: "خرافة × حقيقة", example: "«أنا شايف كل حاجة بعيني»… متأكد؟", weight: 1}
-  before_after:  {label: "قبل وبعد", example: "قفل اليوم: ساعة بالورقة ← دقيقة", weight: 2}
-  quiz:          {label: "تحدي / احسبها معايا", example: "احسبها: طبق بـ 185 وتكلفته… كسبت كام؟", weight: 2}
-  confession:    {label: "قصة صاحب مطعم", example: "صاحب مطعم قالي: «أنا بشتغل ببلاش»", weight: 1}
-  speed:         {label: "في X ثانية", example: "من الكاشير للمطبخ في 3 ثواني", weight: 2}
-
-frames:
-  story:     "رحلة من مشكلة لحل (بطل = صاحب المطعم)"
-  math:      "الحسبة خطوة بخطوة بالأرقام"
-  checklist: "قائمة / علامات / أخطاء"
-  howto:     "إزاي تعملها في Turbo خطوة بخطوة"
-  compare:   "قبل × بعد / ورقة × سيستم"
-  flow:      "رحلة الأوردر جوه السيستم"
-
-formats:
-  explainer: {label: "Reel شرح: مشكلة ← حل (turbo-pos-reel)", weight: 2, frames: [story, math, compare]}
-  motion:    {label: "Reel موشن جرافيك (turbo-pos-motion-video)", weight: 1, frames: [flow, compare, howto]}
-  carousel:  {label: "كاروسيل إنستجرام/فيسبوك (carousel-kit)", weight: 2, frames: [checklist, math, howto, compare]}
+  grill:     "مطعم مشويات / كبابجي"
+  koshary:   "محل كشري / فول وطعمية"
+  cafe:      "كافيه / كوفي شوب"
+  fastfood:  "بيتزا / برجر / فاست فود"
+  chain:     "صاحب أكتر من فرع"
+  cloud:     "مطبخ دليفري (كلاود كيتشن)"
+  newowner:  "لسه فاتح مطعم جديد"
