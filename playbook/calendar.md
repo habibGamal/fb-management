@@ -30,7 +30,7 @@ Status follows `idea-bank.md`. Fill `Post` with the post file once it exists.
 
 | Date | Slot | Idea | Format | Status | Post |
 |---|---|---|---|---|---|
-| 2026-12-14 Mon | tbd | Kinetic motion reel, live POS screens (Habib's video) | motion | produced | posts/2026-12/2026-12-14-kinetic-live-screens.md |
+| 2026-12-14 Mon | 18:40 | Kinetic motion reel, live POS screens (Habib's video) | motion | produced | posts/2026-12/2026-12-14-kinetic-live-screens.md |
 | 2026-12-16 Wed | 16:30 | I022 app order 400, commission quiz | carousel | produced | posts/2026-12/2026-12-16-app-order-quiz.md |
 | 2026-12-17 Thu | 16:30 | I021 paid 320, bill 240 | explainer | produced | posts/2026-12/2026-12-17-missing-80.md |
 | 2026-12-19 Sat | 16:30 | I018 30 g extra chicken = 1,200/day | carousel | produced | posts/2026-12/2026-12-19-heavy-hand-30g.md |
