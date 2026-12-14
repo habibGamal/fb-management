@@ -2,7 +2,7 @@
 title: Motion kinetic reel, inventory
 platforms: [facebook, instagram]
 status: draft
-publish_at: 2026-12-29T16:30:00+02:00
+publish_at: 2026-12-29T19:00:00+02:00
 video: media/2026-12/turbo-kinetic-inventory.mp4
 cover: media/2026-12/turbo-kinetic-inventory-cover.jpg
 ---

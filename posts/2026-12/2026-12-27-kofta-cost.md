@@ -2,7 +2,7 @@
 title: I019 reel kofta-cost
 platforms: [facebook, instagram]
 status: draft
-publish_at: 2026-12-27T16:30:00+02:00
+publish_at: 2026-12-27T19:00:00+02:00
 video: media/2026-12/i019-kofta-cost.mp4
 cover: media/2026-12/i019-kofta-cost-cover.jpg
 ---
