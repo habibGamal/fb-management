@@ -1,7 +1,7 @@
 ---
 title: M04 carousel best-cashier (management series)
 platforms: [instagram]
-status: draft
+status: ready
 publish_at: 2027-01-03T19:00:00+02:00
 images: [media/2027-01/m04-best-cashier-01.jpg, media/2027-01/m04-best-cashier-02.jpg, media/2027-01/m04-best-cashier-03.jpg, media/2027-01/m04-best-cashier-04.jpg, media/2027-01/m04-best-cashier-05.jpg, media/2027-01/m04-best-cashier-06.jpg, media/2027-01/m04-best-cashier-07.jpg]
 ---

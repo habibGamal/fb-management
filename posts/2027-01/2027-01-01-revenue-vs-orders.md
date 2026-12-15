@@ -1,7 +1,7 @@
 ---
 title: M01 carousel revenue-vs-orders (management series)
 platforms: [instagram]
-status: draft
+status: ready
 publish_at: 2027-01-01T19:00:00+02:00
 images: [media/2027-01/m01-revenue-vs-orders-01.jpg, media/2027-01/m01-revenue-vs-orders-02.jpg, media/2027-01/m01-revenue-vs-orders-03.jpg, media/2027-01/m01-revenue-vs-orders-04.jpg, media/2027-01/m01-revenue-vs-orders-05.jpg, media/2027-01/m01-revenue-vs-orders-06.jpg, media/2027-01/m01-revenue-vs-orders-07.jpg]
 ---

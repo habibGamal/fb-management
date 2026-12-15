@@ -1,7 +1,7 @@
 ---
 title: M10 carousel branch-compare (management series)
 platforms: [instagram]
-status: draft
+status: ready
 publish_at: 2027-01-10T19:00:00+02:00
 images: [media/2027-01/m10-branch-compare-01.jpg, media/2027-01/m10-branch-compare-02.jpg, media/2027-01/m10-branch-compare-03.jpg, media/2027-01/m10-branch-compare-04.jpg, media/2027-01/m10-branch-compare-05.jpg, media/2027-01/m10-branch-compare-06.jpg, media/2027-01/m10-branch-compare-07.jpg]
 ---
