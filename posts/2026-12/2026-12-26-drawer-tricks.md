@@ -1,7 +1,7 @@
 ---
 title: I016 carousel drawer-tricks
 platforms: [facebook, instagram]
-status: draft
+status: ready
 publish_at: 2026-12-26T19:00:00+02:00
 images: [media/2026-12/i016-drawer-tricks-01.jpg, media/2026-12/i016-drawer-tricks-02.jpg, media/2026-12/i016-drawer-tricks-03.jpg, media/2026-12/i016-drawer-tricks-04.jpg, media/2026-12/i016-drawer-tricks-05.jpg, media/2026-12/i016-drawer-tricks-06.jpg, media/2026-12/i016-drawer-tricks-07.jpg]
 ---

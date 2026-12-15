@@ -1,7 +1,7 @@
 ---
 title: I028 carousel friends-discount
 platforms: [facebook, instagram]
-status: draft
+status: ready
 publish_at: 2026-12-23T19:00:00+02:00
 images: [media/2026-12/i028-friends-discount-01.jpg, media/2026-12/i028-friends-discount-02.jpg, media/2026-12/i028-friends-discount-03.jpg, media/2026-12/i028-friends-discount-04.jpg, media/2026-12/i028-friends-discount-05.jpg, media/2026-12/i028-friends-discount-06.jpg, media/2026-12/i028-friends-discount-07.jpg]
 ---

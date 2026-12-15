@@ -1,7 +1,7 @@
 ---
 title: Motion kinetic reel, channels
 platforms: [facebook, instagram]
-status: draft
+status: ready
 publish_at: 2027-01-05T19:00:00+02:00
 video: media/2027-01/turbo-kinetic-channels.mp4
 cover: media/2027-01/turbo-kinetic-channels-cover.jpg

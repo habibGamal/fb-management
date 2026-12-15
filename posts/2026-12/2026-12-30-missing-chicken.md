@@ -1,7 +1,7 @@
 ---
 title: I024 carousel missing-chicken
 platforms: [facebook, instagram]
-status: draft
+status: ready
 publish_at: 2026-12-30T19:00:00+02:00
 images: [media/2026-12/i024-missing-chicken-01.jpg, media/2026-12/i024-missing-chicken-02.jpg, media/2026-12/i024-missing-chicken-03.jpg, media/2026-12/i024-missing-chicken-04.jpg, media/2026-12/i024-missing-chicken-05.jpg, media/2026-12/i024-missing-chicken-06.jpg, media/2026-12/i024-missing-chicken-07.jpg]
 ---
