@@ -287,9 +287,10 @@ def publish_facebook(g: Graph, page_id: str, post: Post) -> str:
         # network blocks; /videos works through graph.facebook.com.)
         if post.link and post.link not in text:
             text = f"{text}\n\n{post.link}".strip()
+        # No "title": the front matter title is an internal name and must
+        # never be published. Facebook shows a video title in place of the
+        # caption, so sending it hid the Arabic text and hashtags.
         data = {"file_url": public_url(post.video), "description": text}
-        if post.meta.get("title"):
-            data["title"] = str(post.meta["title"])
         res = g.call("POST", f"{page_id}/videos", data)
         return res.get("post_id") or res["id"]
     if images and post.link and post.link not in text:
