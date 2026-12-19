@@ -176,6 +176,11 @@ class Post:
     def link(self) -> str | None:
         return self.meta.get("link") or None
 
+    @property
+    def ai_generated(self) -> bool:
+        """True when the post says it was made with AI (e.g. an ElevenLabs voice)."""
+        return self.meta.get("ai_generated") is True
+
     def published(self) -> dict:
         p = self.meta.get("published")
         return p if isinstance(p, dict) else {}
@@ -213,6 +218,8 @@ class Post:
             self.publish_at(default_tz)
         except PublishError as exc:
             errors.append(str(exc))
+        if "ai_generated" in self.meta and not isinstance(self.meta["ai_generated"], bool):
+            errors.append("ai_generated must be true or false")
         for img in self.images + [x for x in (self.video, self.cover) if x]:
             if not img.startswith(("http://", "https://")) and not (ROOT / img).is_file():
                 errors.append(f"file not found: {img}")
@@ -290,6 +297,9 @@ def publish_facebook(g: Graph, page_id: str, post: Post) -> str:
         # No "title": the front matter title is an internal name and must
         # never be published. Facebook shows a video title in place of the
         # caption, so sending it hid the Arabic text and hashtags.
+        # No AI disclosure either: Meta lists is_ai_generated for /video_reels
+        # and /video_stories, not for /videos, so ai_generated only reaches
+        # Instagram. On Facebook add the label in the app if needed.
         data = {"file_url": public_url(post.video), "description": text}
         res = g.call("POST", f"{page_id}/videos", data)
         return res.get("post_id") or res["id"]
@@ -367,12 +377,19 @@ def wait_for_container(g: Graph, container_id: str, timeout: int = 300) -> None:
     raise PublishError(f"Instagram media container {container_id} not ready after {timeout}s")
 
 
+def ai_disclosure(post: Post) -> dict:
+    """Instagram's AI self-disclosure ("AI info" label), set when a container is
+    created. It can't be added after publishing, and Instagram doesn't accept it
+    on carousel children, only on the carousel itself."""
+    return {"is_ai_generated": "true"} if post.ai_generated else {}
+
+
 def publish_instagram(g: Graph, page_id: str, post: Post) -> str:
     ig = instagram_user_id(g, page_id)
     caption = post.text_for("instagram")
     if post.video:
         data = {"media_type": "REELS", "video_url": public_url(post.video),
-                "caption": caption, "share_to_feed": "true"}
+                "caption": caption, "share_to_feed": "true", **ai_disclosure(post)}
         if post.cover:
             data["cover_url"] = public_url(post.cover)
         container = g.call("POST", f"{ig}/media", data)["id"]
@@ -380,7 +397,8 @@ def publish_instagram(g: Graph, page_id: str, post: Post) -> str:
         return g.call("POST", f"{ig}/media_publish", {"creation_id": container})["id"]
     urls = [public_url(i) for i in post.images]
     if len(urls) == 1:
-        container = g.call("POST", f"{ig}/media", {"image_url": urls[0], "caption": caption})["id"]
+        container = g.call("POST", f"{ig}/media", {"image_url": urls[0], "caption": caption,
+                                                   **ai_disclosure(post)})["id"]
     else:
         children = [g.call("POST", f"{ig}/media", {"image_url": u, "is_carousel_item": "true"})["id"]
                     for u in urls]
@@ -388,7 +406,8 @@ def publish_instagram(g: Graph, page_id: str, post: Post) -> str:
             wait_for_container(g, c)
         container = g.call("POST", f"{ig}/media", {"media_type": "CAROUSEL",
                                                    "children": ",".join(children),
-                                                   "caption": caption})["id"]
+                                                   "caption": caption,
+                                                   **ai_disclosure(post)})["id"]
     wait_for_container(g, container)
     return g.call("POST", f"{ig}/media_publish", {"creation_id": container})["id"]
 

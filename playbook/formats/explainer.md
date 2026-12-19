@@ -30,7 +30,7 @@ About 70–90 spoken words in Egyptian Arabic for 30 s. ElevenLabs cost is about
 - Video: `media/YYYY-MM/<slug>.mp4` (H.264, AAC, 1080×1920, under 95 MB; aim < 30 MB).
 - Cover: `media/YYYY-MM/<slug>-cover.jpg` (1080×1920 JPEG of the hook frame, `ffmpeg -ss 1.2 -i x.mp4 -frames:v 1 -q:v 3`).
 - Source: `/mnt/project-files/turbo-videos/<slug>-source.tgz` (not in git).
-- Post: `posts/YYYY-MM/YYYY-MM-DD-<slug>.md` with `video:` and `cover:`, see `docs/post-format.md`.
+- Post: `posts/YYYY-MM/YYYY-MM-DD-<slug>.md` with `video:`, `cover:` and `ai_generated: true` (the voice is ElevenLabs, so Instagram shows its AI label), see `docs/post-format.md`.
 
 ## Caption template (FB and IG)
 
