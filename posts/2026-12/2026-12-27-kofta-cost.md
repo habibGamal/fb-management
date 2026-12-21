@@ -5,6 +5,7 @@ status: ready
 publish_at: 2026-12-27T19:00:00+02:00
 video: media/2026-12/i019-kofta-cost.mp4
 cover: media/2026-12/i019-kofta-cost-cover.jpg
+ai_generated: true
 ---
 
 ساندوتش الكفتة عندك بيكلّفك كام بالظبط؟ لو الإجابة «حاجة كده»… يبقى سعر المنيو تخمين 🤔

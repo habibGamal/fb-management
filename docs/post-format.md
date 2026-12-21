@@ -36,6 +36,7 @@ breaks are kept, Markdown is not rendered (no **bold**, no [links](...)).
 | `video` | no | Repo path (`media/...mp4`) or `https://` URL of an MP4 (H.264/AAC, 9:16 for Reels, under 95 MB). Facebook gets a Page video post, Instagram a Reel (also shown in the feed). Not together with `images`. |
 | `cover` | no | JPEG used as the Instagram Reel cover (e.g. the hook frame). Ignored without `video`. |
 | `facebook_text`, `instagram_text` | no | Replace the body text for that platform only. |
+| `ai_generated` | no | `true` when the post was made with realistic AI, e.g. a reel with an ElevenLabs voiceover. Instagram then shows its "AI info" label (sent as `is_ai_generated` when the post is created; it can't be added after publishing). Facebook Page video posts don't support it, so it is ignored there. Default `false`. |
 
 Fields the script writes back after a run (don't write them by hand):
 
@@ -60,6 +61,9 @@ re-running is safe. To retry a `failed` post, fix the problem and set
   be public) before the publishing run; the script checks the URL first.
 - **Video** (both platforms): Facebook also fetches the video by URL, so push it
   first too. Instagram processing can take a few minutes; the script waits up to 15.
+- **AI label**: set `ai_generated: true` on every reel with an AI voice (explainer
+  and management reels). Motion reels with synthesized music only and carousels
+  don't need it.
 
 ## Media
 
