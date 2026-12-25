@@ -50,8 +50,13 @@ Status follows `idea-bank.md`. Fill `Post` with the post file once it exists.
 | 2027-01-07 Thu | 19:00 | Kinetic motion reel: inventory | motion | scheduled | posts/2027-01/2027-01-07-kinetic-inventory.md |
 | 2027-01-09 Sat | 19:00 | I027 2 AM closing the day | explainer | scheduled | posts/2027-01/2027-01-09-2am-close.md |
 | 2027-01-11 Mon | 19:00 | I023 owner at the beach, AI assistant | explainer | scheduled | posts/2027-01/2027-01-11-summer-ai.md |
+| 2027-01-12 Tue | 19:00 | Cartoon reel, the calculator is a gift (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-12-calculator-gift.md |
+| 2027-01-14 Thu | 19:00 | Cartoon reel, the flaws of our system (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-14-system-flaws.md |
+| 2027-01-16 Sat | 19:00 | Cartoon reel, the notebook and the extra 10 pounds (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-16-ten-pounds-extra.md |
 
 On 2026-12-23 Habib approved four cartoon reels for Dec 24, 27, 29 and 31; the reels planned there moved to January 4, 7, 9 and 11.
+
+On 2026-12-25 Habib approved three more cartoon reels for January 12, 14 and 16.
 
 Tuesday motion slots hold the three kinetic reels; I020 and I025 are being redone separately.
 
