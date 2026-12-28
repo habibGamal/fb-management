@@ -2,7 +2,7 @@
 title: Cartoon reel, about to fire three staff
 platforms: [facebook, instagram]
 status: ready
-publish_at: 2027-01-13T19:00:00+02:00
+publish_at: 2027-01-21T19:00:00+02:00
 video: media/2027-01/cartoon-three-staff.mp4
 cover: media/2027-01/cartoon-three-staff-cover.jpg
 ai_generated: true

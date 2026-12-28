@@ -51,11 +51,11 @@ Status follows `idea-bank.md`. Fill `Post` with the post file once it exists.
 | 2027-01-09 Sat | 19:00 | I027 2 AM closing the day | explainer | scheduled | posts/2027-01/2027-01-09-2am-close.md |
 | 2027-01-11 Mon | 19:00 | I023 owner at the beach, AI assistant | explainer | scheduled | posts/2027-01/2027-01-11-summer-ai.md |
 | 2027-01-12 Tue | 19:00 | I016 4 cashier tricks | carousel (Instagram only) | scheduled | posts/2027-01/2027-01-12-drawer-tricks.md |
-| 2027-01-13 Wed | 19:00 | Cartoon reel, about to fire three staff (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-13-three-staff.md |
 | 2027-01-14 Thu | 19:00 | Cartoon reel, the flaws of our system (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-14-system-flaws.md |
-| 2027-01-15 Fri | 19:00 | Cinematic reel, half a million for two busy hours (Habib's script reels) | cinematic reel | scheduled | posts/2027-01/2027-01-15-new-branch.md |
 | 2027-01-16 Sat | 19:00 | Cartoon reel, the notebook and the extra 10 pounds (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-16-ten-pounds-extra.md |
-| 2027-01-17 Sun | 19:00 | Cartoon reel, 16 thousand in new salaries (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-17-16k-salaries.md |
+| 2027-01-21 Thu | 19:00 | Cartoon reel, about to fire three staff (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-21-three-staff.md |
+| 2027-01-23 Sat | 19:00 | Cinematic reel, half a million for two busy hours (Habib's script reels) | cinematic reel | scheduled | posts/2027-01/2027-01-23-new-branch.md |
+| 2027-01-28 Thu | 19:00 | Cartoon reel, 16 thousand in new salaries (Habib's script reels) | cartoon reel | scheduled | posts/2027-01/2027-01-28-16k-salaries.md |
 
 On 2026-12-23 Habib approved four cartoon reels for Dec 24, 27, 29 and 31; the reels planned there moved to January 4, 7, 9 and 11.
 
@@ -63,7 +63,7 @@ On 2026-12-25 Habib approved three more cartoon reels for January 12, 14 and 16.
 
 On 2026-12-26 Habib moved the calculator reel up to Dec 26; the I016 carousel took its January 12 slot.
 
-On 2026-12-28 Habib approved three more reels for January 13, 15 and 17.
+On 2026-12-28 Habib approved three more reels, then asked to place them on the days that performed best; they moved from January 13, 15 and 17 to January 21, 23 and 28 (Dec 14 to 27: Thursday was strong on Instagram both weeks, Saturday did well on both platforms, Friday was strong on Facebook only and in one week of two; few posts, so treat it as a lead).
 
 Tuesday motion slots hold the three kinetic reels; I020 and I025 are being redone separately.
 

@@ -2,7 +2,7 @@
 title: Cinematic reel, half a million for two busy hours
 platforms: [facebook, instagram]
 status: ready
-publish_at: 2027-01-15T19:00:00+02:00
+publish_at: 2027-01-23T19:00:00+02:00
 video: media/2027-01/cinematic-new-branch.mp4
 cover: media/2027-01/cinematic-new-branch-cover.jpg
 ai_generated: true
