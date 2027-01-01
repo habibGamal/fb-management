@@ -95,12 +95,13 @@ A note for us. Stories have no caption, so this text is never published.
 | `publish_at` | yes | Same format as posts. |
 | `max_delay_minutes` | no | How late a run may still publish it (default 90). Later than that the script sets `status: missed` and publishes nothing, so stories never go out late in a pile. |
 | `video` | video or image | MP4, 9:16, 3 to 60 seconds, under 95 MB. |
-| `image` | video or image | JPEG, 9:16, under 8 MB. Used when there is no video, and on Facebook when the video can't be uploaded. |
+| `image` | video or image | JPEG, 9:16, under 8 MB. Published only when there is no `video`. |
 | `ai_generated` | no | Sent with the Instagram story and with a Facebook video story. |
 
-- **Instagram** gets the video when there is one, else the image.
-- **Facebook** takes story videos only through `rupload.facebook.com`. Where the network
-  blocks that host, the script publishes `image` there instead and says so.
+- When a story has a `video`, both platforms get the video. The image never replaces it.
+- **Facebook** takes story videos only through `rupload.facebook.com`, so the network must
+  allow that host. If the upload fails, the story is marked `failed` for Facebook and nothing
+  goes live there; Instagram is still published.
 - Media must be pushed first, as for posts. A `draft` may name media that isn't pushed yet.
 - The API can't add stickers (link, poll, question) or reshare a reel into a story. Add those by
   hand in the app.

@@ -498,16 +498,6 @@ def publish_instagram(g: Graph, page_id: str, post: Post) -> str:
     return g.call("POST", f"{ig}/media_publish", {"creation_id": container})["id"]
 
 
-def rupload_reachable() -> bool:
-    """Facebook story videos can only be uploaded through rupload.facebook.com,
-    which the cloud network may block."""
-    try:
-        requests.get(RUPLOAD, timeout=15)
-        return True
-    except requests.RequestException:
-        return False
-
-
 def fb_story_video(g: Graph, page_id: str, story: Story) -> str:
     """Upload the video and return its id. Nothing is public until "finish"."""
     source = public_url(story.video)
@@ -535,19 +525,12 @@ def fb_story_video(g: Graph, page_id: str, story: Story) -> str:
 
 def publish_facebook_story(g: Graph, page_id: str, story: Story) -> str:
     if story.video:
-        video_id = None
-        try:
-            if not rupload_reachable():
-                raise PublishError("rupload.facebook.com is not reachable from here")
-            video_id = fb_story_video(g, page_id, story)
-        except PublishError as exc:
-            if not story.image:
-                raise
-            print(f"  {story.rel}: Facebook gets the image, not the video ({exc})")
-        if video_id:
-            res = g.call("POST", f"{page_id}/video_stories",
-                         {"upload_phase": "finish", "video_id": video_id, **ai_disclosure(story)})
-            return res.get("post_id") or video_id
+        # Never fall back to story.image: Habib wants video stories on Facebook
+        # (2027-01-01). A failed upload is a failure, and nothing goes live.
+        video_id = fb_story_video(g, page_id, story)
+        res = g.call("POST", f"{page_id}/video_stories",
+                     {"upload_phase": "finish", "video_id": video_id, **ai_disclosure(story)})
+        return res.get("post_id") or video_id
     photo = fb_upload_photo(g, page_id, story.image, published=False)
     res = g.call("POST", f"{page_id}/photo_stories", {"photo_id": photo["id"]})
     return res.get("post_id") or photo["id"]

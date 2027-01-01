@@ -57,11 +57,10 @@ class Stories(unittest.TestCase):
         (self.root / "media/long.mp4").write_bytes(mp4(61))
         (self.root / "media/s.jpg").write_bytes(b"jpg")
         FakeGraph.calls, FakeGraph.fail = [], ()
-        self.reachable = False
+        self.upload_ok = True
         for p in (mock.patch.multiple(publish, ROOT=self.root, POSTS_DIR=self.root / "posts",
                                       STORIES_DIR=self.root / "stories", Graph=FakeGraph,
-                                      public_url=lambda x: "https://raw/" + x,
-                                      rupload_reachable=lambda: self.reachable),
+                                      public_url=lambda x: "https://raw/" + x),
                   mock.patch.dict(os.environ, {"FB_PAGE_TOKEN": "SECRET", "FB_PAGE_ID": "PAGE", "IG_USER_ID": "IG"}),
                   mock.patch.object(publish.requests, "post", self.upload)):
             p.start()
@@ -70,6 +69,8 @@ class Stories(unittest.TestCase):
 
     def upload(self, url, **kw):
         self.uploads.append((url, kw["headers"]))
+        if not self.upload_ok:
+            raise publish.requests.ConnectionError("blocked")
         return mock.Mock(status_code=200)
 
     def write(self, name, minutes_ago, folder="stories", status="ready", **extra):
@@ -95,21 +96,32 @@ class Stories(unittest.TestCase):
     def test_due_story_goes_out_once(self):
         p = self.write("a", 5, ai_generated=True, **self.MEDIA)
         self.assertEqual(self.run_script("--stories")[0], 0)
-        self.assertEqual(self.posts_made(), ["PAGE/photos", "PAGE/photo_stories", "IG/media", "IG/media_publish"])
+        self.assertEqual(self.posts_made(), ["PAGE/video_stories"] * 2 + ["IG/media", "IG/media_publish"])
         media = next(c[2] for c in FakeGraph.calls if c[1] == "IG/media")
         self.assertEqual(media, {"media_type": "STORIES", "is_ai_generated": "true",
                                  "video_url": "https://raw/media/s.mp4"})
-        photo = next(c[2] for c in FakeGraph.calls if c[1] == "PAGE/photos")
-        self.assertEqual(photo["published"], "false")
         meta = publish.Story(p).meta
         self.assertEqual(meta["status"], "published")
-        self.assertEqual({k: v["id"] for k, v in meta["published"].items()}, {"facebook": "FS1", "instagram": "S1"})
+        self.assertEqual({k: v["id"] for k, v in meta["published"].items()}, {"facebook": "FV1", "instagram": "S1"})
         FakeGraph.calls.clear()
         self.run_script("--stories")
         self.assertEqual(FakeGraph.calls, [])
 
-    def test_facebook_video_when_upload_host_is_open(self):
-        self.reachable = True
+    def test_failed_facebook_video_never_becomes_an_image(self):
+        self.upload_ok = False
+        p = self.write("a", 5, **self.MEDIA)
+        self.assertEqual(self.run_script("--stories")[0], 1)
+        self.assertEqual(self.posts_made(), ["PAGE/video_stories", "IG/media", "IG/media_publish"])
+        meta = publish.Story(p).meta
+        self.assertEqual((meta["status"], list(meta["published"])), ("failed", ["instagram"]))
+
+    def test_image_only_story(self):
+        self.write("a", 5, platforms=["facebook"], image="media/s.jpg")
+        self.run_script("--stories")
+        self.assertEqual(self.posts_made(), ["PAGE/photos", "PAGE/photo_stories"])
+        self.assertEqual(FakeGraph.calls[0][2]["published"], "false")
+
+    def test_facebook_video_story(self):
         self.write("a", 5, platforms=["facebook"], ai_generated=True, **self.MEDIA)
         self.run_script("--stories")
         self.assertEqual(self.posts_made(), ["PAGE/video_stories"] * 2)
