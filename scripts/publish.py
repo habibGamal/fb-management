@@ -20,11 +20,20 @@ the repo root:
     DEFAULT_TIMEZONE  zone for publish_at values without an offset
                       (default Africa/Cairo)
 
+Stories live in their own folder, stories/, and are only touched with --stories
+(or when a story file is named). A plain run never publishes a story, and
+--stories never publishes a post, so the daily post run and the story runs
+can't get in each other's way. A story has a short window after its publish_at
+(default 90 minutes, max_delay_minutes): a run that comes later marks it
+"missed" instead of publishing it late.
+
 Usage:
     python scripts/publish.py --dry-run          # validate, show what is due
     python scripts/publish.py                    # publish everything due
     python scripts/publish.py posts/x.md         # publish these files now
                                                  # (ignores publish_at)
+    python scripts/publish.py --stories --dry-run
+    python scripts/publish.py --stories          # publish the stories due now
 
 The token is never printed: every error message is scrubbed of it.
 """
@@ -50,8 +59,11 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
+STORIES_DIR = ROOT / "stories"
 PLATFORMS = ("facebook", "instagram")
 STATUSES = ("draft", "ready", "published", "failed")
+STORY_MAX_DELAY = 90   # minutes a story may be late before it is skipped
+RUPLOAD = "https://rupload.facebook.com/"
 FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?(.*)\Z", re.S)
 
 
@@ -257,9 +269,83 @@ class Post:
         self.path.write_text(f"---\n{front}\n---\n\n{self.body}\n", encoding="utf-8")
 
 
-def find_posts() -> list[Path]:
-    return sorted(p for p in POSTS_DIR.rglob("*.md")
+def mp4_seconds(path: Path) -> float | None:
+    """Duration from the mvhd box, or None when it can't be read."""
+    data = path.read_bytes()
+    i = data.find(b"mvhd")
+    if i < 0:
+        return None
+    wide = data[i + 4] == 1   # version 1 uses 64-bit times
+    scale_at = i + (24 if wide else 16)
+    size = 8 if wide else 4
+    scale = int.from_bytes(data[scale_at:scale_at + 4], "big")
+    length = int.from_bytes(data[scale_at + 4:scale_at + 4 + size], "big")
+    return length / scale if scale else None
+
+
+class Story(Post):
+    """A 24-hour story: one 9:16 video and/or one JPEG. The body is only a note,
+    because neither platform publishes a caption with a story."""
+
+    @property
+    def image(self) -> str | None:
+        i = self.meta.get("image")
+        return str(i) if i else None
+
+    def deadline(self, default_tz: ZoneInfo) -> dt.datetime:
+        late = self.meta.get("max_delay_minutes", STORY_MAX_DELAY)
+        return self.publish_at(default_tz) + dt.timedelta(minutes=late)
+
+    def validate(self, default_tz: ZoneInfo) -> list[str]:
+        errors = []
+        if self.status not in STATUSES + ("missed",):
+            errors.append(f"status must be one of {', '.join(STATUSES)}, missed")
+        for p in self.platforms:
+            if p not in PLATFORMS:
+                errors.append(f"unknown platform {p!r} (supported: {', '.join(PLATFORMS)})")
+        try:
+            if self.publish_at(default_tz) is None:
+                errors.append("a story needs publish_at")
+        except PublishError as exc:
+            errors.append(str(exc))
+        late = self.meta.get("max_delay_minutes", STORY_MAX_DELAY)
+        if isinstance(late, bool) or not isinstance(late, int) or not 1 <= late <= 720:
+            errors.append("max_delay_minutes must be a whole number from 1 to 720")
+        if "ai_generated" in self.meta and not isinstance(self.meta["ai_generated"], bool):
+            errors.append("ai_generated must be true or false")
+        if not (self.video or self.image):
+            errors.append("a story needs a video or an image")
+        for name, value, kinds, max_mb in (("video", self.video, (".mp4", ".mov"), 95),
+                                           ("image", self.image, (".jpg", ".jpeg"), 8)):
+            if not value:
+                continue
+            if not value.lower().split("?")[0].endswith(kinds):
+                errors.append(f"story {name} must be {' or '.join(kinds)}: {value}")
+            local = local_file(value)
+            if local is None:
+                continue
+            if not local.is_file():
+                # Drafts may wait for approval before their media is pushed to
+                # this public repo; a ready story must have it.
+                if self.status != "draft":
+                    errors.append(f"file not found: {value}")
+                continue
+            if local.stat().st_size > max_mb * 1024 * 1024:
+                errors.append(f"story {name} is over {max_mb} MB: {value}")
+            if name == "video":
+                secs = mp4_seconds(local)
+                if secs is not None and not 3 <= secs <= 60:
+                    errors.append(f"story video must be 3 to 60 seconds, this is {secs:.1f}: {value}")
+        return errors
+
+
+def find_posts(folder: Path = POSTS_DIR) -> list[Path]:
+    return sorted(p for p in folder.rglob("*.md")
                   if not p.name.startswith(("_", ".")) and p.name.lower() != "readme.md")
+
+
+def load(path: Path) -> Post:
+    return Story(path) if STORIES_DIR in path.parents else Post(path)
 
 
 # --------------------------------------------------------------------------
@@ -412,7 +498,75 @@ def publish_instagram(g: Graph, page_id: str, post: Post) -> str:
     return g.call("POST", f"{ig}/media_publish", {"creation_id": container})["id"]
 
 
+def rupload_reachable() -> bool:
+    """Facebook story videos can only be uploaded through rupload.facebook.com,
+    which the cloud network may block."""
+    try:
+        requests.get(RUPLOAD, timeout=15)
+        return True
+    except requests.RequestException:
+        return False
+
+
+def fb_story_video(g: Graph, page_id: str, story: Story) -> str:
+    """Upload the video and return its id. Nothing is public until "finish"."""
+    source = public_url(story.video)
+    res = g.call("POST", f"{page_id}/video_stories", {"upload_phase": "start"})
+    video_id, upload_url = res["video_id"], res["upload_url"]
+    if not upload_url.startswith(RUPLOAD):
+        raise PublishError("Facebook returned an unexpected upload address")
+    try:
+        resp = requests.post(upload_url, timeout=300, headers={
+            "Authorization": f"OAuth {g.token}", "file_url": source})
+    except requests.RequestException as exc:
+        raise PublishError(g.scrub(f"Network error uploading the story video: {exc}")) from None
+    if resp.status_code >= 400:
+        raise PublishError(g.scrub(f"Story video upload failed: {resp.text[:300]}"))
+    deadline = time.time() + 300
+    while time.time() < deadline:
+        status = g.call("GET", video_id, {"fields": "status"}).get("status") or {}
+        if status.get("video_status") in ("error", "expired"):
+            raise PublishError(f"Facebook could not process the story video {video_id}")
+        if (status.get("uploading_phase") or {}).get("status") == "complete":
+            return video_id
+        time.sleep(5)
+    raise PublishError(f"Story video {video_id} was not uploaded after 300s")
+
+
+def publish_facebook_story(g: Graph, page_id: str, story: Story) -> str:
+    if story.video:
+        video_id = None
+        try:
+            if not rupload_reachable():
+                raise PublishError("rupload.facebook.com is not reachable from here")
+            video_id = fb_story_video(g, page_id, story)
+        except PublishError as exc:
+            if not story.image:
+                raise
+            print(f"  {story.rel}: Facebook gets the image, not the video ({exc})")
+        if video_id:
+            res = g.call("POST", f"{page_id}/video_stories",
+                         {"upload_phase": "finish", "video_id": video_id, **ai_disclosure(story)})
+            return res.get("post_id") or video_id
+    photo = fb_upload_photo(g, page_id, story.image, published=False)
+    res = g.call("POST", f"{page_id}/photo_stories", {"photo_id": photo["id"]})
+    return res.get("post_id") or photo["id"]
+
+
+def publish_instagram_story(g: Graph, page_id: str, story: Story) -> str:
+    ig = instagram_user_id(g, page_id)
+    data = {"media_type": "STORIES", **ai_disclosure(story)}
+    if story.video:
+        data["video_url"] = public_url(story.video)
+    else:
+        data["image_url"] = public_url(story.image)
+    container = g.call("POST", f"{ig}/media", data)["id"]
+    wait_for_container(g, container, timeout=600)
+    return g.call("POST", f"{ig}/media_publish", {"creation_id": container})["id"]
+
+
 PUBLISHERS = {"facebook": publish_facebook, "instagram": publish_instagram}
+STORY_PUBLISHERS = {"facebook": publish_facebook_story, "instagram": publish_instagram_story}
 
 
 # --------------------------------------------------------------------------
@@ -422,6 +576,8 @@ PUBLISHERS = {"facebook": publish_facebook, "instagram": publish_instagram}
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", help="publish these post files now, ignoring publish_at")
+    ap.add_argument("--stories", action="store_true",
+                    help="publish the stories in stories/ that are due, not the posts")
     ap.add_argument("--dry-run", action="store_true", help="validate and list what would be published")
     args = ap.parse_args()
 
@@ -430,13 +586,14 @@ def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
 
     explicit = bool(args.files)
-    paths = [Path(f).resolve() for f in args.files] if explicit else find_posts()
+    paths = [Path(f).resolve() for f in args.files] if explicit else \
+        find_posts(STORIES_DIR if args.stories else POSTS_DIR)
 
     due: list[Post] = []
     problems = 0
     for path in paths:
         try:
-            post = Post(path)
+            post = load(path)
         except (PublishError, yaml.YAMLError, OSError) as exc:
             print(f"✗ {path}: {exc}")
             problems += 1
@@ -456,6 +613,12 @@ def main() -> int:
         if when and when > now and not explicit:
             print(f"· {post.rel}: scheduled for {when.isoformat()}, not due yet")
             continue
+        if isinstance(post, Story) and not explicit and now > post.deadline(tz):
+            print(f"· {post.rel}: missed its time ({when.isoformat()}), not published late")
+            if not args.dry_run:
+                post.meta["status"] = "missed"
+                post.save()
+            continue
         due.append(post)
         print(f"→ {post.rel}: due for {', '.join(post.pending_platforms())}")
 
@@ -474,10 +637,11 @@ def main() -> int:
     failures = 0
     for post in due:
         published = post.published()
+        publishers = STORY_PUBLISHERS if isinstance(post, Story) else PUBLISHERS
         errors = []
         for platform in post.pending_platforms():
             try:
-                post_id = PUBLISHERS[platform](g, page_id, post)
+                post_id = publishers[platform](g, page_id, post)
             except PublishError as exc:
                 errors.append(f"{platform}: {exc}")
                 print(f"✗ {post.rel} → {platform}: {exc}")
@@ -497,7 +661,7 @@ def main() -> int:
         post.save()
 
     print(f"\nDone: {len(due) - failures} published, {failures} failed. "
-          "Commit and push the updated post files.")
+          "Commit and push the updated files.")
     return 1 if failures else 0
 
 

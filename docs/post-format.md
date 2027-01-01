@@ -69,3 +69,41 @@ re-running is safe. To retry a `failed` post, fix the problem and set
 
 Put images and videos in `media/YYYY-MM/` and reference them as `media/2026-12/name.jpg`.
 Keep them under 8 MB; use 1080×1350 (4:5) or 1080×1080 for posts that also go to Instagram.
+
+## Stories
+
+Stories are separate files in their own folder, `stories/YYYY-MM/YYYY-MM-DD-HHMM-slug.md`,
+and go out only with `python scripts/publish.py --stories`. The plain command publishes
+posts and never stories, so the daily post run is not affected by them.
+
+```markdown
+---
+title: Drawer 500, the question
+platforms: [facebook, instagram]
+status: draft
+publish_at: 2027-01-03T10:00:00+02:00
+video: media/stories/2027-01/d1-10-example.mp4
+image: media/stories/2027-01/d1-10-example.jpg
+ai_generated: true
+---
+
+A note for us. Stories have no caption, so this text is never published.
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `publish_at` | yes | Same format as posts. |
+| `max_delay_minutes` | no | How late a run may still publish it (default 90). Later than that the script sets `status: missed` and publishes nothing, so stories never go out late in a pile. |
+| `video` | video or image | MP4, 9:16, 3 to 60 seconds, under 95 MB. |
+| `image` | video or image | JPEG, 9:16, under 8 MB. Used when there is no video, and on Facebook when the video can't be uploaded. |
+| `ai_generated` | no | Sent with the Instagram story and with a Facebook video story. |
+
+- **Instagram** gets the video when there is one, else the image.
+- **Facebook** takes story videos only through `rupload.facebook.com`. Where the network
+  blocks that host, the script publishes `image` there instead and says so.
+- Media must be pushed first, as for posts. A `draft` may name media that isn't pushed yet.
+- The API can't add stickers (link, poll, question) or reshare a reel into a story. Add those by
+  hand in the app.
+- To retry a `failed` story, run the script with its path; it publishes only the missing platform.
+
+Tests (fake API, nothing published): `python -m unittest discover tests`.
